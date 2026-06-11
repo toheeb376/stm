@@ -40,7 +40,7 @@ import plotly.graph_objects as go
 # ── PAGE CONFIG ───────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="STM Group | Workforce Intelligence Dashboard",
-    page_icon="📊",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -214,7 +214,7 @@ with st.sidebar:
     if os.path.exists(LOGO_FILE):
         st.image(LOGO_FILE, use_container_width=True)
     st.markdown("---")
-    st.markdown("### 🔍 Dashboard Filters")
+    st.markdown("###  Dashboard Filters")
     st.caption("Select values to filter all KPIs and charts.")
 
     # Helper: sorted unique values for multiselect
@@ -333,7 +333,7 @@ st.markdown(
         margin-bottom: 18px;
     ">
         <h1 style="margin:0; font-size:1.9rem; color:{HEX_WHITE}; letter-spacing:-0.02em;">
-            📊 STM Group — Workforce Intelligence Dashboard
+             STM Group — Workforce Intelligence Dashboard
         </h1>
         <p style="margin:6px 0 0 0; color:{HEX_GREEN}; font-size:0.95rem; font-weight:600;">
             Enterprise Workforce Analytics &nbsp;|&nbsp; {total_employees:,} employees in view
@@ -347,21 +347,21 @@ st.markdown(
 # ─────────────────────────────────────────────────────────────────────────────
 # KPI ROW
 # ─────────────────────────────────────────────────────────────────────────────
-st.markdown("#### 🔢 Key Performance Indicators")
+st.markdown("####  Key Performance Indicators")
 
 k1, k2, k3, k4, k5 = st.columns(5)
 k6, k7, k8, k9, k10 = st.columns(5)
 
-k1.metric("👥 Total Employees",          f"{total_employees:,}")
-k2.metric("🏢 Permanent Staff",          f"{permanent_staff:,}")
-k3.metric("📋 Contract Staff",           f"{contract_staff:,}")
-k4.metric("✅ SIA Compliant",            f"{sia_compliant:,}")
-k5.metric("🔴 High Risk Employees",      f"{high_risk:,}")
-k6.metric("🎓 Training Completed",       f"{training_completed:,}")
-k7.metric("🟡 Training In Progress",     f"{training_inprogress:,}")
-k8.metric("⭐ Avg. Performance Rating",  f"{avg_performance}")
-k9.metric("😊 Avg. Customer Satisfaction", f"{avg_satisfaction}%")
-k10.metric("⚡ Avg. Response Time (Min)", f"{avg_response}")
+k1.metric(" Total Employees",          f"{total_employees:,}")
+k2.metric(" Permanent Staff",          f"{permanent_staff:,}")
+k3.metric(" Contract Staff",           f"{contract_staff:,}")
+k4.metric(" SIA Compliant",            f"{sia_compliant:,}")
+k5.metric(" High Risk Employees",      f"{high_risk:,}")
+k6.metric(" Training Completed",       f"{training_completed:,}")
+k7.metric(" Training In Progress",     f"{training_inprogress:,}")
+k8.metric(" Avg. Performance Rating",  f"{avg_performance}")
+k9.metric(" Avg. Customer Satisfaction", f"{avg_satisfaction}%")
+k10.metric(" Avg. Response Time (Min)", f"{avg_response}")
 
 st.markdown("---")
 
@@ -380,7 +380,7 @@ def no_data_fig(msg="No data for current filters"):
 # ─────────────────────────────────────────────────────────────────────────────
 # CHARTS — ROW 1  (3 columns)
 # ─────────────────────────────────────────────────────────────────────────────
-st.markdown("#### 📈 Workforce Overview")
+st.markdown("####  Workforce Overview")
 c1, c2, c3 = st.columns(3)
 
 # 1. Employment Status Distribution
@@ -441,7 +441,7 @@ with c3:
 # ─────────────────────────────────────────────────────────────────────────────
 # CHARTS — ROW 2  (3 columns)
 # ─────────────────────────────────────────────────────────────────────────────
-st.markdown("#### 🔎 Risk, Compliance & Offices")
+st.markdown("####  Risk, Compliance & Offices")
 c4, c5, c6 = st.columns(3)
 
 # 4. Risk Level Breakdown — Donut
@@ -510,7 +510,7 @@ with c6:
 # ─────────────────────────────────────────────────────────────────────────────
 # CHARTS — ROW 3  (3 columns)
 # ─────────────────────────────────────────────────────────────────────────────
-st.markdown("#### 📋 Shifts, Performance & Compliance")
+st.markdown("####  Shifts, Performance & Compliance")
 c7, c8, c9 = st.columns(3)
 
 # 7. Shift Type Distribution — Treemap
@@ -574,7 +574,7 @@ with c9:
 # CHART 10 — ADVANCED 3D INTELLIGENCE SCATTER
 # ─────────────────────────────────────────────────────────────────────────────
 st.markdown("---")
-st.markdown("#### 🌐 Advanced 3D Workforce Intelligence Scatter")
+st.markdown("####  Advanced 3D Workforce Intelligence Scatter")
 st.caption(
     "Visualise the relationship between Hire Date, Performance Rating, and Incident Response Time, "
     "coloured by Risk Level. Hover over each point for full employee detail. "
@@ -634,12 +634,14 @@ else:
     tick_vals  = [pd.Timestamp.toordinal(d) for d in sample_dates]
     tick_texts = [d.strftime("%b %Y") for d in sample_dates]
 
+    # title is intentionally excluded from axis_style — each axis sets its own
+    # title text below. Including title here AND in each axis dict causes:
+    # TypeError: dict() got multiple values for keyword argument 'title'
     axis_style = dict(
         backgroundcolor=HEX_NAVY,
         gridcolor="rgba(251,251,251,0.10)",
         zerolinecolor="rgba(251,251,251,0.20)",
         tickfont=dict(color=HEX_WHITE, size=10),
-        title=dict(font=dict(color=HEX_WHITE, size=12)),
     )
 
     fig10.update_layout(
@@ -678,7 +680,7 @@ else:
 # ADDITIONAL INSIGHTS — Asset & Improvement Scores
 # ─────────────────────────────────────────────────────────────────────────────
 st.markdown("---")
-st.markdown("#### 🏆 Asset Protection & Continuous Improvement")
+st.markdown("####  Asset Protection & Continuous Improvement")
 
 ca, cb = st.columns(2)
 
@@ -746,7 +748,7 @@ with cb:
 # DATA TABLE
 # ─────────────────────────────────────────────────────────────────────────────
 st.markdown("---")
-with st.expander("📂 View Filtered Employee Records"):
+with st.expander(" View Filtered Employee Records"):
     display_cols = [
         "Employee_ID", "First_Name", "Last_Name", "Region", "Office",
         "Service_Division", "Job_Title", "Employment_Status", "Hire_Date",
@@ -766,52 +768,52 @@ with st.expander("📂 View Filtered Employee Records"):
 # EXECUTIVE INSIGHT SUMMARY
 # ─────────────────────────────────────────────────────────────────────────────
 st.markdown("---")
-with st.expander("📊 Executive Insight Summary — STM Group Workforce Intelligence"):
+with st.expander(" Executive Insight Summary — STM Group Workforce Intelligence"):
     st.markdown(f"""
 <div style="line-height:1.85; font-size:0.95rem; color:{HEX_WHITE};">
 
-<p><strong style="color:{HEX_ORANGE};">📅 Monthly Hiring Trends & Recruitment Cycles</strong><br>
+<p><strong style="color:{HEX_ORANGE};"> Monthly Hiring Trends & Recruitment Cycles</strong><br>
 Fluctuations in monthly hiring activity reveal the organisation's recruitment rhythm, 
 identifying peak intake periods driven by contract renewals, seasonal service demand, 
 and business growth. Consistent monitoring enables HR to pre-position recruitment 
 capacity and reduce time-to-fill across all regions and service divisions.</p>
 
-<p><strong style="color:{HEX_ORANGE};">🔴 High-Risk Employee Concentrations</strong><br>
+<p><strong style="color:{HEX_ORANGE};"> High-Risk Employee Concentrations</strong><br>
 Geographic and divisional clustering of high-risk employees exposes operational 
 vulnerability hotspots requiring targeted supervisory intervention. Where a single 
 region or division carries a disproportionate share of high-risk staff, immediate 
 redeployment of senior oversight resources and enhanced monitoring protocols are 
 recommended to safeguard service quality and client safety.</p>
 
-<p><strong style="color:{HEX_ORANGE};">✅ SIA Compliance Gaps & Regulatory Exposure</strong><br>
+<p><strong style="color:{HEX_ORANGE};"> SIA Compliance Gaps & Regulatory Exposure</strong><br>
 The ratio of SIA-compliant (Compliant + Verified) staff to the total workforce 
 directly measures the organisation's regulatory standing. Any shortfall signals 
 licence expiry risks, potential contractual breaches, and exposure to financial 
 penalties. Targeted compliance sprints, automated renewal reminders, and divisional 
 compliance league tables are recommended interventions.</p>
 
-<p><strong style="color:{HEX_ORANGE};">🏢 Service Division & Sector Distribution</strong><br>
+<p><strong style="color:{HEX_ORANGE};"> Service Division & Sector Distribution</strong><br>
 The distribution of staff across divisions — Security, Events, Cleaning, Transport, 
 and Training — and the sectors they serve informs resource allocation, specialist 
 training investment decisions, and deployment planning. Divisions with the largest 
 headcount and highest-risk sectors warrant proportionally greater management 
 attention and skill development budgets.</p>
 
-<p><strong style="color:{HEX_ORANGE};">⚡ Incident Response Time Effectiveness</strong><br>
+<p><strong style="color:{HEX_ORANGE};"> Incident Response Time Effectiveness</strong><br>
 Average incident response time, disaggregated by division and shift type, reveals 
 operational readiness gaps. Elevated response times in specific teams or night shifts 
 signal the need for additional resources, revised shift patterns, or refreshed 
 emergency response protocols. Sustained improvement in response times directly 
 correlates with client satisfaction and contract retention.</p>
 
-<p><strong style="color:{HEX_ORANGE};">⭐ Performance Ratings & Continuous Improvement</strong><br>
+<p><strong style="color:{HEX_ORANGE};"> Performance Ratings & Continuous Improvement</strong><br>
 Performance ratings and continuous improvement scores, segmented by division and 
 employment status, provide a clear basis for recognition programmes, structured 
 performance management, and targeted learning interventions. Permanent staff 
 consistently outperforming contract staff in any metric signals onboarding or 
 integration gaps that require structured remediation.</p>
 
-<p><strong style="color:{HEX_ORANGE};">📋 Strategic Use for Leadership Briefings</strong><br>
+<p><strong style="color:{HEX_ORANGE};"> Strategic Use for Leadership Briefings</strong><br>
 This dashboard is designed to serve as a live intelligence tool for daily operational 
 briefings, monthly workforce reviews, and board-level reporting. Operations leadership 
 and HR teams are encouraged to apply regional and divisional filters to generate 
